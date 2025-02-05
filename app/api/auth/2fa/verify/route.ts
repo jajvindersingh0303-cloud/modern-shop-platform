@@ -20,3 +20,21 @@ export const POST = async (req: NextRequest) => {
     return ErrorHandler(error, req);
   }
 };
+export const PUT = async (req: NextRequest) => {
+  try {
+    await connectDB();
+    // await isAuth(req);
+
+    const { user, statusCode } =
+      await TwoFactorAuthService.verify2FAOnLogin(req);
+
+    return NextResponse.json(
+      {
+        user,
+      },
+      { status: statusCode }
+    );
+  } catch (error) {
+    return ErrorHandler(error, req);
+  }
+};
