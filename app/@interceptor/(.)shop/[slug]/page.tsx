@@ -1,8 +1,8 @@
 import ErrorHandler from "@/components/Error/errorHandler";
-import api from "@/components/util/api";
-import OverlayWrapper from "@/components/util/OverlayWrapper";
+import api from "@/app/lib/util/api";
+import OverlayWrapper from "@/components/ui/OverlayWrapper";
 import { headers } from "next/headers";
-import ModelProductDetail from "@/components/util/ModelProductDetail";
+import ModelProductDetail from "@/components/ui/ModelProductDetail";
 type Props = {
   params: {
     slug: string;
