@@ -1,32 +1,15 @@
 // pages/wishlist.js
-'use client';
+"use client";
 
-import {parseAsInteger, useQueryState} from 'nuqs';
+import { lang } from "@/app/lib/utilities/lang";
+import { useWishlist } from "@/components/providers/context/wishlist/wishlist.context";
+import { accountWishlistTranslate } from "@/public/locales/client/(auth)/account/wishlistTranslate";
 
-import type {WishlistType} from '@/app/lib/types/wishList.types';
-import {lang} from '@/app/lib/utilities/lang';
-import Pagination, {type PaginationType} from '@/components/pagination/Pagination';
-import {accountWishlistTranslate} from '@/public/locales/client/(auth)/account/wishlistTranslate';
+import WishListCard from "./wishListCard";
 
-import WishListCard from './wishListCard';
-
-// pages/wishlist.js
-
-type WishlistPageProps = {
-  wishlistProduct: WishlistType[];
-
-  pagination: PaginationType;
-};
-const WishlistPage = ({wishlistProduct, pagination}: WishlistPageProps) => {
-  const [_currentPage, setCurrentPage] = useQueryState(
-    'page',
-    parseAsInteger.withDefault(1).withOptions({shallow: false}),
-  );
-  const onPaginationChange = (page: number) => {
-    void setCurrentPage(page);
-  };
-  // const { wishlist } = useWishlist();
-  // const [wishlistProduct, setWishlistProduct] = useState<WishlistType[]>([]);
+const WishlistPage = () => {
+  const { wishlist } = useWishlist();
+  // const [wishlistProduct, setWishlistProduct] = useState<WishlistType>([]);
 
   // useEffect(() => {
   //   setWishlistProduct(wishlist);
@@ -37,18 +20,19 @@ const WishlistPage = ({wishlistProduct, pagination}: WishlistPageProps) => {
         {accountWishlistTranslate[lang].wishlistPage.title}
       </h1>
       <div className="max-h-screen overflow-y-auto">
-        {wishlistProduct.length === 0 ? (
-          <p className="empty">{accountWishlistTranslate[lang].wishlistPage.emptyWhishlist}</p>
+        {wishlist.items.length === 0 ? (
+          <p className="empty">
+            {accountWishlistTranslate[lang].wishlistPage.emptyWhishlist}
+          </p>
         ) : (
           <div className="grid col gap-4">
-            {wishlistProduct.map((product) => {
+            {wishlist.items.map((product) => {
               const products = product.productId;
-              return <WishListCard key={product?._id} product={products} />;
+              return <WishListCard key={products?._id} product={products} />;
             })}
           </div>
         )}
       </div>
-      <Pagination meta={pagination.meta} onPageChange={onPaginationChange} />
     </div>
   );
 };
